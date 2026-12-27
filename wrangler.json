@@ -1,0 +1,24 @@
+{
+  "name": "side-a-records",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": [
+    "global_fetch_strictly_public"
+  ],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": true,
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "PARTNER_URL": "https://side-b-records.pressing-room.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "side-a-records-db",
+      "database_id": "26243c81-9322-451d-85ac-471c01fc79d3"
+    }
+  ]
+}

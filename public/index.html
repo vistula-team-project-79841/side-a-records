@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#334be7">
+  <title>Side A Records • Vinyl catalog</title>
+  <link rel="icon" href="/record.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/catalog.js"></script>
+</head>
+<body>
+  <header><nav class="wrap">
+    <a class="brand" href="/"><img src="/record.svg" width="38" height="38" alt="">Side A Records</a>
+    <a href="/api/products" target="_blank" rel="noopener">REST API <span data-icon="external"></span></a>
+    <a href="https://side-b-records.pressing-room.workers.dev" target="_blank" rel="noopener">Visit Side B <span data-icon="external"></span></a>
+  </nav></header>
+  <main class="wrap">
+    <div class="top">
+      <h1>Record catalog</h1>
+      <label id="searchBox"><span data-icon="search"></span><input type="search" id="search" aria-label="Search records" placeholder="Search title, artist or genre"></label>
+      <button class="primary" id="add"><span data-icon="plus"></span>Add record</button>
+    </div>
+    <section aria-labelledby="own">
+      <div class="bar"><h2 id="own">Our records</h2><span class="tag">Side A · Local</span>
+      <span id="insight"></span><select aria-label="Sort both catalogs" id="sort"><option value="id">Original order</option><option value="title">Title A–Z</option><option value="priceCents">Lowest price</option><option value="stock">Most in stock</option></select></div>
+      <div id="local" class="grid" aria-live="polite">Loading our records…</div>
+    </section>
+    <section aria-labelledby="their">
+      <div class="bar"><h2 id="their">Partner records</h2><span class="tag partner">Side B · External</span>
+      <button id="refresh"><span data-icon="refresh"></span>Refresh</button></div>
+      <div id="partner" class="grid" aria-live="polite">Loading partner records…</div>
+    </section>
+  </main>
+  <footer class="wrap"><b>Side A Records</b><a href="/api/partner" target="_blank" rel="noopener">Partner API response <span data-icon="external"></span></a></footer>
+  <dialog id="modal" aria-labelledby="heading">
+    <form id="form">
+      <div class="bar"><h2 id="heading">Add record</h2><button class="icon" id="close" type="button" aria-label="Close" data-icon="close"></button></div>
+      <fieldset id="fields">
+        <label>Album title<input required name="title" maxlength="80"></label>
+        <label>Artist<input required name="artist" maxlength="80"></label>
+        <label>Genre<input required name="genre" maxlength="32"></label>
+        <div class="pair">
+          <label>Price (PLN)<input required type="number" step="0.01" min="0.01" max="99999.99" name="price"></label>
+          <label>Stock<input required type="number" min="0" max="9999" name="stock"></label>
+        </div>
+        <fieldset><legend>Cover artwork</legend><div class="choices"></div></fieldset>
+      </fieldset>
+      <p id="confirm" hidden></p>
+      <label id="keyLabel" hidden>Side A editor key<input type="password" autocomplete="off" id="key" placeholder="Required to save changes"></label>
+      <div role="alert" id="error"></div>
+      <div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit" class="primary" id="save">Save record</button></div>
+    </form>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
